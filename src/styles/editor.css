@@ -1,0 +1,234 @@
+.prose {
+  font-family: var(--font-prose);
+  font-size: var(--fs-prose);
+  line-height: var(--lh-prose);
+  color: var(--ink);
+  outline: none;
+  min-height: 46vh;
+  caret-color: var(--accent);
+  hanging-punctuation: first;
+  font-feature-settings: 'kern', 'liga', 'onum';
+  overflow-wrap: break-word;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose :where(p) {
+  margin: 0;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose > h1 + *,
+.prose > h2 + *,
+.prose > h3 + * {
+  margin-top: 0.55em;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+  letter-spacing: -0.005em;
+  margin-bottom: 0;
+}
+.prose h1 {
+  font-size: 2.3em;
+  margin-top: 1.6em;
+}
+.prose h2 {
+  font-size: 1.8em;
+  margin-top: 1.5em;
+}
+.prose h3 {
+  font-size: 1.4em;
+  margin-top: 1.4em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.86em;
+  background: var(--paper-sunk);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+.prose pre {
+  background: var(--paper-sunk);
+  padding: 1em 1.2em;
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+  margin-bottom: 0;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose li > p {
+  margin: 0;
+}
+/* Quotation: a hanging mark in the margin rather than a bar */
+.prose blockquote {
+  position: relative;
+  margin-left: 1.6em;
+  margin-right: 0;
+  font-style: italic;
+  color: var(--ink-2);
+}
+.prose blockquote::before {
+  content: '\201C';
+  position: absolute;
+  left: -0.62em;
+  top: -0.08em;
+  font-family: var(--font-title);
+  font-size: 2.6em;
+  line-height: 1;
+  color: var(--accent);
+  font-style: normal;
+}
+.prose blockquote p + p {
+  margin-top: 0.6em;
+}
+/* Scene break: three small lozenges */
+.prose hr {
+  border: 0;
+  height: 10px;
+  width: 64px;
+  margin: 2.2em auto;
+  background: var(--ink-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M8 5l4-4 4 4-4 4zM28 5l4-4 4 4-4 4zM48 5l4-4 4 4-4 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M8 5l4-4 4 4-4 4zM28 5l4-4 4 4-4 4zM48 5l4-4 4 4-4 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: pointer;
+}
+.prose hr.ProseMirror-selectednode {
+  background: var(--accent);
+}
+.prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--ink-3);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.prose .margin-note {
+  position: relative;
+  background: var(--accent-wash);
+  border-bottom: 1px dotted var(--accent);
+  cursor: help;
+}
+.prose .margin-note:hover::after {
+  content: attr(data-note);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 12.5px;
+  line-height: 1.4;
+  border-radius: var(--radius);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Focus mode: the active block holds; everything else recedes */
+.prose > * {
+  transition: opacity 360ms ease;
+}
+.app.is-focus .prose > *:not(.is-active-block) {
+  opacity: 0.38;
+}
+
+/* ——— Bubble ——— */
+.bubble {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 40%, transparent), 0 8px 18px -8px color-mix(in oklab, black 55%, transparent);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+.bub-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  color: var(--paper);
+}
+.bub-btn:hover {
+  background: color-mix(in oklab, var(--paper) 16%, transparent);
+}
+.bub-btn[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--paper) 26%, transparent);
+}
+.bub-sep {
+  width: 1px;
+  height: 18px;
+  background: color-mix(in oklab, var(--paper) 30%, transparent);
+  margin: 0 4px;
+}
+.bub-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.bub-text:hover {
+  background: color-mix(in oklab, var(--paper) 16%, transparent);
+}
+.bubble :focus-visible {
+  outline-color: var(--paper);
+}
+.bub-note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bub-note input {
+  width: 240px;
+  height: 28px;
+  padding: 0 8px;
+  background: color-mix(in oklab, var(--paper) 14%, transparent);
+  border: 0;
+  border-radius: 3px;
+  color: var(--paper);
+}
+.bub-note input::placeholder {
+  color: color-mix(in oklab, var(--paper) 62%, var(--ink));
+}

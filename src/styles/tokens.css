@@ -1,0 +1,61 @@
+:root {
+  /* Five roles, set per theme by applyTheme(); defaults match Warm Paper. */
+  --desk: #c4b79b;
+  --paper: #f1e8d3;
+  --ink: #2a251f;
+  --accent: #7b2634;
+  --grain: 0.22;
+  --on-desk: #2a251f;
+
+  /* Derived — never hand-picked per theme. */
+  --ink-2: color-mix(in oklab, var(--ink) 74%, var(--paper));
+  --ink-3: color-mix(in oklab, var(--ink) 60%, var(--paper));
+  --rule: color-mix(in oklab, var(--ink) 15%, var(--paper));
+  --paper-edge: color-mix(in oklab, var(--ink) 34%, var(--paper));
+  --paper-sunk: color-mix(in oklab, var(--ink) 6%, var(--paper));
+  --accent-wash: color-mix(in oklab, var(--accent) 16%, var(--paper));
+  --rail: color-mix(in oklab, var(--desk) 86%, black);
+  --bar: color-mix(in oklab, var(--desk) 92%, black);
+  --on-desk-2: color-mix(in oklab, var(--on-desk) 72%, var(--desk));
+  --on-desk-hover: color-mix(in oklab, var(--on-desk) 11%, transparent);
+  --on-desk-press: color-mix(in oklab, var(--on-desk) 20%, transparent);
+  --desk-line: color-mix(in oklab, var(--on-desk) 22%, transparent);
+
+  /* Type */
+  --font-title: 'Instrument Serif', 'Newsreader', Georgia, serif;
+  --font-prose: 'Lora', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fs-ui: 13px;
+  --fs-prose: 18px;
+  --lh-prose: 1.65;
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+
+  --rail-w: 264px;
+  --rail-w-collapsed: 44px;
+  --drawer-w: 388px;
+  --bar-h: 46px;
+  --radius: 3px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-quick: 160ms;
+  --t-fade: 420ms;
+
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .08 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-paper='dark'] {
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .88 0 0 0 0 .95 1.5 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-desk='dark'] {
+  --rail: color-mix(in oklab, var(--desk) 80%, black);
+  --bar: color-mix(in oklab, var(--desk) 86%, black);
+}

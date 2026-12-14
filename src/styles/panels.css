@@ -1,0 +1,150 @@
+.modal-back {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in oklab, black 55%, transparent);
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+}
+.modal {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 26px 40px -22px rgba(0, 0, 0, 0.7);
+  max-height: 100%;
+}
+.quote-modal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  width: min(1120px, 100%);
+  height: min(780px, 100%);
+}
+.qs-preview {
+  background: var(--paper-sunk);
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.qs-controls {
+  border-left: 1px solid var(--paper-edge);
+  padding: var(--s-5);
+  overflow-y: auto;
+}
+.qs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-4);
+}
+.qs-head h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 28px;
+  margin: 0;
+}
+.qs-text {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.qs-controls .icon-btn:hover {
+  background: var(--paper-sunk);
+}
+.seg-paper {
+  display: flex;
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.seg-paper button {
+  flex: 1;
+  height: 30px;
+  font-weight: 500;
+}
+.seg-paper button + button {
+  border-left: 1px solid var(--paper-edge);
+}
+.seg-paper button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.paper-row {
+  display: flex;
+  gap: var(--s-2);
+}
+.paper-chip {
+  width: 44px;
+  height: 32px;
+  border: 1px solid var(--paper-edge);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+}
+.paper-chip i {
+  display: block;
+  width: 16px;
+  height: 3px;
+}
+.paper-chip[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The card itself: fixed pixel size, scaled only by a parent for preview */
+.qcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.qgrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-size: 180px 180px;
+}
+.qframe {
+  position: absolute;
+  border: 2px solid;
+  opacity: 0.4;
+}
+.qbody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.qbody p {
+  margin: 0;
+}
+.qmark {
+  line-height: 1;
+  opacity: 0.55;
+  overflow: visible;
+}
+.qrule {
+  display: block;
+  width: 72px;
+  height: 2px;
+  opacity: 0.6;
+}
+
+@media (max-width: 860px) {
+  .quote-modal {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40% 1fr;
+    height: 100%;
+  }
+  .qs-controls {
+    border-left: 0;
+    border-top: 1px solid var(--paper-edge);
+  }
+}
